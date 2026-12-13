@@ -1,0 +1,729 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\one}{\mathbf 1}
+
+
+\newcommand{\dd}{\mathrm d}
+\DeclareMathOperator{\dist}{dist}
+\allowdisplaybreaks
+
+\newcommand{\wh}{\widehat}
+\newcommand{\MI}{\mathsf I}
+\newcommand{\suppp}{\operatorname{supp}}
+\newcommand{\vphi}{\varphi}
+\newcommand{\eps}{\varepsilon}
+\title[Fourier entropy and conditional probabilities]{Fourier entropy along paths of product measures\\and the structure of extremizers}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}
+\date{December 13, 2026}
+\begin{document}
+\begin{abstract}
+We represent the Fourier entropy of a Boolean sign by a positive
+integral in which each coordinate may follow its own schedule.
+At a maximizer of the entropy to influence ratio in fixed dimension,
+the conditional entropy contributions are close to a common multiple
+of the individual influences, in an integrated absolute error bound
+uniform over all schedules. We also give a continuous rotation formula
+and examine the limits of estimating it at each angle separately.
+These results give reductions of the Fourier entropy--influence
+conjecture. The dimension-free bound remains open.
+\end{abstract}
+\maketitle
+
+\section{A constraint on all increasing paths}
+Use natural logarithms throughout. Write $f:\{-1,1\}^n\to\{-1,1\}$,
+$f(x)=\sum_S a_S\prod_{j\in S}x_j$ and use the same notation for
+its multilinear extension. Let the random set $S$ have probabilities
+$p_B=a_B^2$, and put
+\[
+ H=H(S)=\sum_{B:p_B>0}p_B\ln(1/p_B),\qquad
+ I_i=\Pr(i\in S),\qquad I=\sum_i I_i.
+\]
+An influence is the probability that flipping the corresponding
+input changes the sign. Let $C_n$ be the largest ratio $H/I$
+over nonconstant signs in dimension $n$. The Friedgut--Kalai
+conjecture asks whether $\sup_n C_n<\infty$ \cite{FK,OD}.
+The conjecture holds for every linear threshold function \cite{S1} and, with a smaller constant, for every regular Boolean function \cite{S2}; Boolean combinations of affine thresholds, ordered branching programs and polynomial thresholds are treated in \cite{F01}, and symmetric functions in \cite{OWZ,SYM}. Chakraborty, Karmalkar, Kundu, Lokam and Saurabh \cite{CKKLS} prove the conjecture for random linear threshold functions with uniform or Gaussian weights. Equivalent forms of the conjecture are given in \cite{FOUR}, and the coordinate-by-coordinate formulations in \cite{ONE,GOOD}.
+A signed integral for $H$ in terms of conditional pairwise information
+was considered in unpublished notes of the author. We use a different interpolation
+to obtain an expression with nonnegative terms.
+The use of one-coordinate entropy decrements and stopping trees
+is related to the approach of Gonz\'alez, MacManus and Pereyra
+\cite{GMP}. We study the constraints at maximizers and allow
+several tests during an ordinary restriction process.
+
+Fix a point $t=(t_1,\ldots,t_n)\in[0,1]^n$. Write $s_i=1-t_i$,
+$s_A=\prod_{j\in A}s_j$ and $z_j=\sqrt{t_j}x_j$ where $x$ is
+uniform on the sign cube. For $i\notin A$ write $Ai=A\cup\{i\}$ and
+\[
+ g_A=\partial_A f(z),\qquad v=g_{Ai},\qquad
+ u=g_A-z_i v.
+\]
+Here $\partial_A$ differentiates once in each indicated variable.
+Both $u,v$ are independent of $x_i$. Define the following contribution
+to conditional entropy, with a zero summand when $v=0$,
+\begin{equation}\label{eq:P}
+ P_i(t)=\sum_{A\not\ni i}s_A\E_x\,v^2\ln\left(1+\frac{u^2}{v^2}\right).
+\end{equation}
+In particular $P_i$ does not depend on $t_i$. A path $\gamma$ is
+any piecewise smooth path from the all-zero vertex to the all-one
+vertex, nondecreasing in every coordinate. Integrals with respect
+to $dt_i$ follow this path, allowing coordinates to pause.
+\begin{theorem}\label{t:path}
+For every sign and every path,
+\begin{equation}\label{eq:recovery}
+ H-3I\le\sum_i\int_\gamma P_i(t)\,dt_i\le H.
+\end{equation}
+For a maximizer in dimension $n$ one has, simultaneously for every path,
+\begin{equation}\label{eq:rigidity}
+ \sum_i\int_\gamma |P_i(t)-C_n I_i|\,dt_i\le7 I.
+\end{equation}
+\end{theorem}
+
+For example, write $P(b)=\sum_i P_i(b,\ldots,b)$.
+On a maximizer, any interval $J\subseteq[0,1]$ satisfies
+$\int_J P(b)\,db\ge |J|H-7I$. Thus a uniform $O(I)$ upper bound
+on even one interval of positive fixed length would settle the
+conjecture. The same observation holds if an interval is chosen
+separately for each coordinate along a path that depends on $f$.
+One only needs the selected parts to have a positive fraction of
+the total influence, in the precise sense below.
+
+\begin{corollary}\label{c:window}
+A sufficient condition for FEI is that for every dimension some
+maximizer admit a path and measurable portions $E_i$ of the path
+such that for absolute $\delta>0$, $B<\infty$,
+\[
+ \sum_i I_i\int_{E_i}dt_i\ge\delta I,\qquad
+ \sum_i\int_{E_i}P_i(t)\,dt_i\le B I .
+\]
+In that case $C_n\le 3+(B+2)/\delta$. Conversely FEI implies the
+condition even with the whole path, by \eqref{eq:recovery}.
+\end{corollary}
+Restricting \eqref{eq:rigidity} immediately gives the weaker
+constant $(B+7)/\delta$. We give the stated constant below.
+The freedom to choose the portions does not by itself give
+their existence.
+
+
+\section{A positive integral and a comparison with thinning}
+For $0<t_i<1$ define
+\[
+ k(z)=(1+z)\ln(1+z)+(1-z)\ln|1-z|\quad(z\ge0),
+ \quad
+ K_i(t)=\sum_{A\not\ni i}s_A\E_x v^2
+           k\left(\frac{|u|}{\sqrt{t_i}|v|}\right).
+\]
+Use continuous values at $z=1$ and zero summands when $v=0$.
+The kernel satisfies
+\begin{equation}\label{eq:k}
+ 0\le k(z)-\ln(1+z^2)\le 2.
+\end{equation}
+Indeed $k'(z)=\ln((1+z)/|1-z|)\ge2\min(z,1/z)$ away from
+zero and one. Thus the difference is nondecreasing. Its limit
+at infinity is two, by writing $k(z)$ for $z>1$ as
+$2\ln(1+z)+(z-1)\ln((z+1)/(z-1))$.
+
+Consider the potential
+\[
+ U(t)=\sum_A s_A\E_x g_A^2\ln g_A^2 .
+\]
+In its $i$th partial derivative the derivative of $s_{Ai}$
+contributes $-s_A v^2\ln v^2$ under the expectation. For the term
+indexed by $A$ the remaining derivative, averaged in $x_i$,
+equals $s_A$ times
+\[
+ \E_{x_i}\frac{x_i v}{\sqrt{t_i}}g_A(1+\ln g_A^2)
+ =v^2\left[1+\ln(t_i v^2)+
+             k\left(\frac{|u|}{\sqrt{t_i}|v|}\right)\right].
+\]
+The formula extends across zeros since $y^2\ln y^2$ is continuously
+differentiable. Orthogonality gives
+$\sum_{A\not\ni i}s_A\E v^2=I_i$. In fact each original frequency
+containing $i$ is counted with factor
+$\prod_{j\in S\setminus\{i\}}(s_j+t_j)=1$.
+Hence $\partial_i U=K_i+I_i(1+\ln t_i)$.
+At the initial vertex $U=-H$. At the final vertex
+$U=\E f^2\ln f^2=0$, using the sign hypothesis. We conclude that
+\begin{equation}\label{eq:pos}
+ H=\sum_i\int_\gamma K_i(t)\,dt_i .
+\end{equation}
+Here and below the formulas integrate over open coordinate intervals.
+The only endpoint singularities are integrable. For example,
+\eqref{eq:k} gives $0\le K_i-P_i\le I_i(2-\ln t_i)$,
+proving \eqref{eq:recovery} and justifying passage to the endpoints. More explicitly, clamp each
+coordinate to $[\epsilon,1-\epsilon]$ and use dominated convergence
+with $P_i\le1-I_i$ from $\ln(1+y)\le y$.
+Coordinates constant along a segment contribute nothing there.
+
+\subsection{What is gained by revealing the bias center?}
+Given $S$, form $Y$ by retaining each $j\in S$ independently
+with probability $s_j$, without recording the retention mask.
+Write $q_i=\Pr(i\in S\mid Y\setminus\{i\})$ and
+$G_i(t)=\E q_i\ln(1/q_i)$. For a fixed $i$, use the probability
+measure on $(A,x)$, $i\notin A$, with density $s_A(u^2+v^2)$
+relative to counting measure and uniform $x$. Under that measure
+put $r_i=v^2/(u^2+v^2)$. Then
+\begin{equation}\label{eq:couple}
+ \E[r_i\mid A]=q_i(A),\qquad P_i(t)=\E r_i\ln(1/r_i).
+\end{equation}
+Indeed expansion of $u,v$ and orthogonality identifies the masses
+$s_A\E v^2$ and $s_A\E u^2$ with the probabilities of outside
+outcome $A$ and membership bit one and zero respectively.
+In particular $P_i\le G_i$.
+
+\begin{lemma}\label{l:budget}
+For every increasing path,
+\[
+ \sum_i\int_\gamma G_i\,dt_i\le H,\qquad
+ \sum_i\int_\gamma(G_i-P_i)\,dt_i\le2I.
+\]
+\end{lemma}
+\begin{proof}
+Put $b_A(t)=\sum_{B\supseteq A}p_B\prod_{j\in B\setminus A}t_j$,
+so $\Pr(Y=A)=s_A b_A$. Differentiating
+$\sum_A s_A b_A\ln b_A$ as before, using $\partial_i b_A=b_{Ai}$
+when $i\notin A$, yields $L_i+I_i(1+\ln t_i)$, where
+\[
+ L_i=\sum_{A\not\ni i}s_A b_{Ai}\ln\frac{b_A}{t_i b_{Ai}}
+     =\E q_i\ln\frac{1-s_i q_i}{t_i q_i}.
+\]
+Zero terms are omitted. The endpoint values are again $-H,0$,
+so $\sum_i\int_\gamma L_i\,dt_i=H$. Since $L_i\ge G_i$,
+this proves the first bound.
+Define $L_i^*$ by replacing $q_i$ by $r_i$ in the expectation.
+By \eqref{eq:k}, $0\le K_i-L_i^*\le2 I_i$. The function
+$z\mapsto z\ln((1-s_i z)/t_i)$ is concave. Jensen's inequality
+in \eqref{eq:couple} therefore gives $L_i^*-P_i\le L_i-G_i$.
+Now integrate $G_i-P_i\le L_i-L_i^*$ and use \eqref{eq:pos}.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:rigidity}]
+Let $X_i=\mathbf1_{\{i\in S\}}$ and $a_i'=H(X_i\mid X_{-i})$.
+Fixing the $i$th input at a uniform value decreases Fourier entropy
+on average by
+\[
+ a_i'+\sum_{A\not\ni i}\Ent_{\pm}\big((a_A\pm a_{Ai})^2\big),
+ \qquad \Ent Z=\E[Z\ln(Z/\E Z)] .
+\]
+This is the chain rule applied to the pairs of coefficients.
+The second term is at most $2 I_i$ by the two-point logarithmic
+Sobolev inequality \cite{OD}. The mean influence decreases by
+$I_i$. At a maximizer the entropy decrement is at least $C_n I_i$,
+since every restriction has ratio at most $C_n$ or is constant.
+Consequently $a_i'\ge(C_n-2)I_i$. As $Y\setminus\{i\}$ is a
+randomized function of $X_{-i}$, concavity and
+$h(z)\le z\ln(1/z)+z$ give $G_i(t)\ge(C_n-3)I_i$,
+where $h$ denotes binary entropy in nats. For a sharper bound, put
+$z_i=\Pr(X_i=1\mid X_{-i})$ and $b_i=\E[-(1-z_i)\ln(1-z_i)]$.
+In fact $G_i\ge(C_n-2)I_i-b_i$ and $0\le b_i\le I_i$.
+Also $q_i$ is the conditional mean of $z_i$ given the thinned
+outside sample. By concavity,
+\[
+ L_i-G_i\ge\E z_i\ln\frac{1-(1-t_i)z_i}{t_i}.
+\]
+The integral of the right hand side over $0<t_i<1$ equals $b_i$
+by direct integration. Therefore the integrated signed sum
+of $G_i-C_n I_i$ is at most $-\sum_i b_i$. Its integrated negative
+part is at most $2I+\sum_i b_i$. Adding twice the negative part to
+the signed sum bounds the integrated absolute deviation by
+$4I+\sum_i b_i\le5I$. Lemma~\ref{l:budget} adds at most $2I$
+in passing to $P_i$. This proves \eqref{eq:rigidity}.
+For Corollary~\ref{c:window} use $G_i\ge(C_n-3)I_i$ on just
+the selected portions. If $C_n\ge3$, the contribution of $P_i$
+there is at least $(C_n-3)\delta I-2I$, by Lemma~\ref{l:budget}
+and nonnegativity of $G_i-P_i$. This yields the claimed constant.
+\end{proof}
+
+
+\section{Random restrictions and early queries}
+Write $C=C_n$. For any sign $g$ obtained by restricting inputs,
+let $X$ be its spectral sample on the remaining set $R$. Put
+\begin{align*}
+ D(g)&=C I(g)-H(g),\\
+ J(g)&=H(g)-\sum_{i\in R}H_g(X_i\mid X_{R\setminus\{i\}}).
+\end{align*}
+Both are nonnegative by maximality and the chain rule respectively.
+For a block $B\subseteq R$ put $I_B(g)=\sum_{i\in B}I_i(g)$.
+Let $g'$ denote the result of fixing the inputs in $B$ to independent
+uniform values. The block version of the one-coordinate argument
+above gives
+\begin{equation}\label{eq:block}
+ \E D(g')\le D(g)+H_g(X_B\mid X_{R\setminus B})-(C-2)I_B(g).
+\end{equation}
+In detail, the entropy loss is the conditional entropy in
+\eqref{eq:block} plus the sum, over frequencies on $R\setminus B$,
+of $\Ent$ of the squared restricted coefficient as a function of
+the fixed inputs. Tensorize the two-point logarithmic Sobolev
+inequality and sum using Parseval to bound this last sum by $2I_B(g)$.
+The mean influence loss is $I_B(g)$ by averaging the remaining
+pivotal probabilities.
+
+Reveal a uniform random input in an independent uniform random
+order, with the future order hidden. Let $g_k$ be the sign and
+$R_k$ the remaining set after $k$ revelations. Conditional on the
+past, the next bit is uniform on $R_k$. Averaging \eqref{eq:block}
+over singleton blocks gives, for $r=n-k$,
+\[
+ \E[D(g_{k+1})\mid g_k,R_k]\le D(g_k)
+             -\frac{D(g_k)+J(g_k)}{r}+\frac{2I(g_k)}r.
+\]
+The final term is twice the expected influence removed in that step.
+Consequently for every stopping time $\tau$ in this process,
+\begin{equation}\label{eq:stop}
+ \E D(g_\tau)+
+ \E\sum_{k<\tau}\frac{D(g_k)+J(g_k)}{n-k}
+ \le D(f)+2\big(I-\E I(g_\tau)\big).
+\end{equation}
+This follows just by multiplying each step by the indicator that
+the process has not stopped and summing. In particular, starting
+at a maximizer, the expected deficit is at most $2I$ at every
+such stopping time.
+
+\subsection{Different tests at different times}
+For each step $k$ one may select a block $B_k\subseteq R_k$,
+including the empty block, using only the ordinary transcript and
+independent coins, before the fresh draw of the next ordinary position. No coordinate may be selected twice. Also choose
+$A_k\subseteq R_k\setminus\bigcup_{j\le k}B_j$ in the same manner.
+This schedule does not change the ordinary reveal order. In
+expressions involving $H_{g_k}$ the law is that of the ordinary
+restricted sign at the observed transcript.
+\begin{theorem}\label{t:withhold}
+For all such choices,
+\begin{equation}\label{eq:withhold}
+ \E\sum_{k=0}^{n-1}
+ \left(C I_{B_k}(g_k)-H_{g_k}(X_{B_k}\mid X_{A_k})\right)
+ \le D(f)+2I .
+\end{equation}
+For a maximizer and $\alpha\in(0,1]$ with $C>1+\ln(1/\alpha)$,
+\begin{equation}\label{eq:pivot}
+ \sum_i\Pr\{i\in\operatorname{Piv}_f(x),\ 
+       \exists k:\ i\in R_k,\ I_i(g_k)\ge\alpha\}
+ \le\frac{2I}{C-1-\ln(1/\alpha)} .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Run a second process on the same input. At the start of step $k$
+it additionally reads the entire block $B_k$ and withholds these
+answers from the ordinary process until their scheduled times.
+If the next ordinary bit has already been read, the second sign is
+unchanged. Otherwise that bit, conditional on being fresh and on
+the entire second history, is uniform among the still unread bits.
+Thus the expected deficit increase at fresh ordinary steps is
+bounded by twice the expected removed influence, by the drift
+estimate preceding \eqref{eq:stop}.
+
+At the early query, conditional on the ordinary history, the
+previously read but withheld values are independent uniform signs.
+This holds because the selection rules use only the ordinary
+history and independent coins. Therefore the second process has
+expected removed influence $I_{B_k}(g_k)$ at this query. In
+\eqref{eq:block} discard all conditioning coordinates except $A_k$.
+The mixture of the marginal spectral laws on $B_k\cup A_k$ over
+the withheld inputs is the ordinary marginal law, by Parseval.
+Concavity of conditional entropy bounds the averaged conditional
+term by $H_{g_k}(X_{B_k}\mid X_{A_k})$. Sum all increments for the
+second process. It ends at a constant sign and the total expected
+influence removed is $I$. This proves \eqref{eq:withhold}.
+
+Here $\operatorname{Piv}_f(x)$ is the set of pivotal positions at $x$.
+Select each coordinate when its conditional pivotal probability
+first reaches $\alpha$ before its ordinary query. Take $A_k$ empty
+and use $H_{g_k}(X_{B_k})\le\sum_{i\in B_k}h(I_i(g_k))$.
+On selection this sum is at most
+$(1+\ln(1/\alpha))I_{B_k}(g_k)$. An unqueried position is pivotal
+at the sampled input with conditional probability $I_i(g_k)$.
+Taking expectations at the first crossing proves \eqref{eq:pivot}.
+\end{proof}
+
+The same proof works for any adaptive choice of the next ordinary
+position with positive probabilities of ratio at most $K$ between
+the largest and the smallest conditionally on all choices already made,
+replacing $2I$ by $2KI$ in
+\eqref{eq:withhold} and \eqref{eq:pivot}. To verify the only
+change, let $q$ be the fresh distribution in the second process,
+which still has ratio at most $K$. For its current sign $g$ put
+$d_i=H_g(X_i\mid X_{-i})-C I_i(g)$. One has
+$\sum_i(d_i)_+\le2I(g)$. In fact for $U=\{i:d_i>0\}$,
+\[
+ \sum_{i\in U} H_g(X_i\mid X_{-i})\le H_g(X_U)
+ \le C I_U(g)+2I_{R\setminus U}(g).
+\]
+For the second bound, restrict the inputs outside $U$, use maximality
+on the remaining signs and bound the mixture gap as in
+\eqref{eq:block}. Since $\sum_i d_i=-D(g)-J(g)\le0$, we have
+$\sum_i q_i d_i\le 2(q_{\max}-q_{\min})I(g)
+\le2(K-1)\sum_i q_i I_i(g)$. The early-query estimates are unchanged.
+
+
+\section{A second positive integral}
+Here we describe the limits of bounding the entropy separately at
+each scale. Let $L=\pi/4$, let $R(v)$ denote rotation in the real
+plane by angle $v$, and put $h_*(v)=h(\sin^2 v)$. For any real
+unit vector $a$ of Fourier amplitudes define
+\[
+ \mathcal H(\theta)=
+ \E_\epsilon H\left(\left[\left(\bigotimes_i R(\epsilon_i\theta_i)
+                                \right)a\right]^2\right)
+ -\sum_i h_*(\theta_i),
+\]
+where the orientations $\epsilon_i$ are independent uniform signs
+and the square is entrywise. The function is nonincreasing in
+every coordinate on $[0,L]^n$. Indeed rotate all sites except $i$.
+For each resulting pair $(a_0,a_1)$ put
+$w=a_0^2+a_1^2$, $q=a_1^2/w$ and
+$b=\arcsin\sqrt{\min(q,1-q)}$, omitting zero pairs.
+With expectation over outside orientations and a pair sampled
+proportionally to $w$, the entropy chain rule gives
+\begin{equation}\label{eq:angular}
+ -\partial_i\mathcal H=\E D_0(\theta_i,b),\qquad
+ D_0(v,b)=h_*'(v)-\tfrac12\big(h_*'(v+b)+h_*'(v-b)\big).
+\end{equation}
+The folding of the angle uses evenness and $2L$-periodicity.
+The derivative exists also at zero amplitudes. For $0<v<L$,
+\[
+ D_0(v,b)=\tfrac12\int_0^b[h_*''(v-u)-h_*''(v+u)]\,du,
+ \qquad -h_*'''(v)=8\sin(2v)\ln\cot v+8\cot(2v).
+\]
+The second derivative has only integrable logarithmic singularities
+and decreases with distance from $2L\mathbb Z$ up to distance $L$.
+Since $|v-u|\le\min(v+u,2L-v-u)$, this proves monotonicity.
+
+Moreover, for absolute constants,
+\begin{align}
+ D_0(v,b)&\le C v\ln(1+b^2/v^2) &&(0<v<L),\label{eq:kernelup}\\
+ D_0(v,b)&\ge c v\ln(1+b^2/v^2) &&(0<v\le L/4).\label{eq:kernellow}
+\end{align}
+Indeed $-h_*'''(x)\le C/x$ on $(0,L)$, with reverse inequality
+up to constants on $(0,3L/4]$. For the upper bound integrate
+$C\ln((v+u)/|v-u|)$ in $u$. For the lower bound restrict to
+$0<u<b/2$. After rescaling, the integral of
+$\ln((1+y)/|1-y|)$ from zero to $z$ is comparable to
+$\ln(1+z^2)$ by comparison with $y$ below $1/2$ and with $1/y$
+above two, and integrability in between.
+
+At $L$ each site is the normalized Walsh matrix up to output
+signs and permutations. For a Boolean sign the endpoint is zero,
+since the final law is uniform. Put $v=2^{-r}$ and
+\[
+ A_f(r)=v\sum_i\E D_0(v,b)
+ \quad\text{with all outside angles equal to }v.
+\]
+Integration of \eqref{eq:angular} on the diagonal gives
+\begin{equation}\label{eq:area}
+ H(f)=(\ln2)\int_{\log_2(4/\pi)}^\infty A_f(r)\,dr .
+\end{equation}
+One has $A_f(r)\le C I$ by \eqref{eq:kernelup},
+$b^2\le C q$ and $\E q=I_i$.
+
+\subsection{A monotone comparison quantity}
+For any law $P$ of a random subset $S$ independently flip each
+membership bit with probability $\delta$ to obtain $Y$. Define
+\[
+ q_i=\Pr(i\in S\mid Y_{-i}),\qquad
+ B_P(\delta)=\delta\sum_i\E\ln\big(1+\min(q_i,1-q_i)/\delta\big).
+\]
+When $P$ is the spectral law of $f$, we have
+$A_f(r)\le C B_P(\sin^2 v)$.
+Indeed averaging the squared amplitudes over the outside orientations
+kills cross terms and gives precisely the independent bit-flip law
+outside $i$. The posterior after forgetting orientations is the
+conditional mean of the paired $q$ in \eqref{eq:angular}. Apply
+\eqref{eq:kernelup}, $\sin^2 v\asymp v^2$ and Jensen's inequality
+for the concave function $q\mapsto\ln(1+\min(q,1-q)/\delta)$.
+
+The quantity $B_P$ is nondecreasing up to $1/2$ by additional
+independent bit flips, concavity in the posterior, and monotonicity
+of $\delta\ln(1+x/\delta)$ in $\delta$. Moreover
+\begin{equation}\label{eq:classical}
+ \int_0^{1/4}B_P(\delta)\,\frac{d\delta}{\delta}\le 2H(P).
+\end{equation}
+To see this differentiate $H(S\mid Y)=H(P)+nh(\delta)-H(Y)$,
+one coordinate at a time. With $x_i=\min(q_i,1-q_i)$, the derivative
+is the sum over $i$ of expectations of
+\[
+ h'(\delta)-(1-2x_i)h'(\delta+(1-2\delta)x_i)
+ \ \ge\ \tfrac12\ln(1+x_i/\delta).
+\]
+Indeed the second argument is at most $1/2$ and at least
+$\delta+x_i/2$. Use $h'(z)=\ln((1-z)/z)$ and
+$\ln(1+u/2)\ge\tfrac12\ln(1+u)$. This proves \eqref{eq:classical}.
+Integrating from $\sin^2 v$ to $1/4$ in particular gives the
+pointwise bound $A_f(r)\le C H(f)/r$ for $r\ge3$.
+
+\section{How much information determines a common upper bound?}
+Consider a family $\mathcal F$ of signs in the same dimension,
+of degree at most $D$. Suppose they have the same spectral degree
+distribution and, conditional on each degree of positive mass, the
+same joint membership laws on every set of at most $h$ positions,
+$1\le h\le D$. Their influence $I$ is the same. Define
+\[
+ \mathcal A(\mathcal F)=
+ \int_{\log_2(4/\pi)}^\infty\sup_{f\in\mathcal F}A_f(r)\,dr.
+\]
+\begin{theorem}\label{t:envelope}
+One has
+\[
+ \mathcal A(\mathcal F)\le C\left(
+     \frac D h \inf_{f\in\mathcal F}H(f)+I\ln(4eD/h)\right).
+\]
+For every sequence of integers $1\le h=o(D)$ there are families
+as above with $H(f)=(4\ln2) I/3$ for every member but
+$\mathcal A(\mathcal F)\ge c I\ln(D/h)$ for all sufficiently
+large $D$. Thus, among families containing a member with
+$H(f)=O(I)$, information about a fixed positive fraction of the
+degree suffices to bound the common integral by $O(I)$, whereas
+every sublinear order fails.
+\end{theorem}
+
+\begin{proof}[Upper bound]
+Let $S\sim P$ be the spectral sample. Retain each position in an
+independent mask $M$ with probability $\rho=h/(4D)$.
+Put $T=S\cap M$ and $W=T$ for $|T|\le h$, $W=\varnothing$ otherwise.
+The law $Q$ of $W$ is common to all signs in the family, because
+for $1\le|U|\le h$,
+\[
+ \Pr(W=U)=\rho^{|U|}
+         \sum_{k\ge|U|}(1-\rho)^{k-|U|}\Pr(U\subseteq S,\,|S|=k).
+\]
+Also $H(Q)\le H(T)\le H(P)+I h_{\rm bin}(\rho)$, where $h_{\rm bin}$
+denotes binary entropy.
+
+We claim $B_Q(\delta)\ge(\rho/2) B_P(\delta)$.
+Fix a position $i$ and generate the outside noisy output $Y_{-i}$
+of $S$. Given it, sample two hypothetical sets $S^{(j)}$ conditionally
+on membership at $i$ equal to $j$, for $j=0,1$. For an impossible
+value the contribution to $B_P$ is zero and may be dropped.
+Independently given the outside output, choose $j$ with its posterior
+probability and put $S=S^{(j)}$. This reproduces the original law.
+Generate the independent mask. To obtain the outside noisy output
+of $W$, retain the original noise flips on positions of the mask
+if $W=T$, using fresh independent flips on the others. When
+$W\ne T$ use all fresh noise. Conditional on the actual $S$ and
+the mask, this gives the correct channel.
+
+On the event
+\[
+ i\in M,\qquad
+ |M\cap((S^{(0)}\cup S^{(1)})\setminus\{i\})|<h,
+\]
+both hypothetical sets survive truncation and the new outside
+output is the same whichever is chosen. The event has conditional
+probability at least $\rho/2$ by Markov's inequality, since the
+union has at most $2D$ elements. Reveal all latent information
+except $j$ on this event, and reveal $j$ as well off it. Here the
+latent information consists of the old outside output, both
+hypothetical sets, the mask and the fresh noise. On the event the
+remaining posterior for $W_i$ is the old posterior. Conditional
+Jensen and nonnegativity of the kernel give the claim.
+Apply the comparison with $B_P$ and \eqref{eq:classical} to $Q$.
+For $r\ge3$, $|d\delta|/\delta\asymp dr$ when
+$\delta=\sin^2(2^{-r})$. On the bounded initial interval use
+$A_f\le C I$. Finally $h_{\rm bin}(\rho)\le \rho\ln(e/\rho)$
+gives the stated upper bound.
+\end{proof}
+
+
+\begin{proof}[Lower bound]
+Let $d$ be the largest even integer at most $D/2$, let
+$M=\lfloor d/(8h)\rfloor$, and take $D$ sufficiently large that
+$M$ is large. Use $d$ control bits $x=(s,p)$ in binary notation,
+each half consisting of $d/2$ bits. There are also $d$ groups
+of data signs $y_{j,a}$, with labels $a\in\F^M$ in each group.
+
+Choose a binary linear map from $s$ to $d$ preliminary labels
+of $M$ bits each with the following properties. The map to any
+$h$ labels has rank $hM$, and the last $d/2$ labels together
+determine $s$. Indeed, for a matrix of independent fair bits, the
+failure probabilities are at most
+\[
+ \binom dh 2^{hM-d/2}=o(1),\qquad 2^{d/2-Md/2}=o(1),
+\]
+respectively, by union bounds over nonzero row combinations and
+nonzero kernel vectors. Here $h\log_2(ed/h)=o(d)$.
+
+Fix any $r_0\le r\le M/5$, with $r_0$ a sufficiently large absolute
+constant. Divide $p$ into chunks of length $m=\lceil4r\rceil$
+and a possible shorter remainder. Add each chunk modulo two to
+the low bits of a different label among the first $d/2$ groups.
+Write $a_j(x)$ for the resulting labels. The tuple determines $x$,
+and conditional on $p$ any $h$ labels are independent and uniform.
+Include in our family, for every such $m$ and every choice of signs
+$\eta_x$, the function
+\[
+ f(x,y)=\eta_x\prod_{j=1}^d y_{j,a_j(x)} .
+\]
+Every control point gives a distinct data character. Expanding its
+point indicator in control characters shows that all $2^{2d}$
+nonzero coefficients have magnitude $2^{-d}$. The spectral law
+selects a data tuple by a uniform control point and appends an
+independent uniform subset of control positions. The degree is
+$d+\operatorname{Bin}(d,1/2)$, so $I=3d/2$ and $H=2d\ln2$.
+Conditioning on the degree changes only the cardinality of the
+uniform control subset. The claimed joint membership laws are
+therefore common, including tests with repeated groups.
+
+It remains to prove $\sup_f A_f(r)\ge c d/r$ throughout the indicated
+range. Take independent fair signs $\eta_x$. Fix a full chunk, one
+data coordinate $i$ in its group, and all the outside orientations
+in \eqref{eq:angular}. For each outside row let $G,T$ be the two
+amplitudes for absence and presence of $i$. Each control point
+contributes to exactly one side before rotation at $i$. Thus the
+two amplitudes are independent sums of random signs with fixed
+weights. Write $g=\E_\eta G^2$ and $t=\E_\eta T^2$. Set
+$V=2^m$, $v=2^{-r}$, $\delta=\sin^2 v$.
+
+Whenever $g\ge Vt/8$ and $t>0$, the expected contribution of this
+row to $A_f(r)$ is at least $c_1t$. Indeed the fourth moments are
+at most three times the squared second moments, by expansion.
+By Paley--Zygmund and Markov the two independent events
+\[
+ G^2\ge g/2,\qquad t/2\le T^2\le48t
+\]
+have probabilities at least $1/12$ and $1/12-1/48$, respectively.
+On their intersection $q=T^2/(G^2+T^2)\le v^2$ for large $r_0$,
+since $V\ge v^{-4}$. By \eqref{eq:kernellow} the contribution
+$v(G^2+T^2)D_0(v,\arcsin\sqrt q)$ is at least an absolute
+multiple of $T^2$.
+
+We check the required inequality on rows carrying at least half
+the $t$-mass. Fix the row outside the target data group. For the
+$2^M-1$ other positions within the group, let $\mu$ be the row
+law of the rotated all-absent basis vector, squared entrywise.
+It is an independent product with presence probability $\delta$.
+The second moment $t$ equals a fixed factor times this row law,
+as every control point contributing to $T$ has all these positions
+absent. Each such point has $V-1$ alternatives, obtained by
+varying just the target chunk. These alternatives contribute to
+$G$, and leave all other data groups unchanged. They are distinct
+even across the original points, because the value of the chunk
+is fixed by its resulting label and by $s$. The alternative
+labels form the same set $J$ for each original point. They agree
+with the target label above the low $m$ bits and differ from it
+in those bits.
+
+For each alternative, the ratio of squared control contributions
+is at least
+\[
+ \left(\frac{\cos v-\sin v}{\cos v+\sin v}\right)^{2m}
+ \ge \frac12,
+\]
+since at most $m$ Walsh factors change and $mv\to0$. For $j\in J$
+write $L_j$ for the squared amplitude ratio for a present versus
+an absent basis vector at that position. Consequently
+\[
+ g\ge \tfrac12t\sum_{j\in J}L_j .
+\]
+Under $\mu$ these ratios are independent, taking value
+$(1-\delta)/\delta$ with probability $\delta$ and its reciprocal
+otherwise. They have mean one and variance at most $2/\delta$.
+Since $V\delta\to\infty$ as $r\to\infty$, Chebyshev gives
+$\sum_{j\in J}L_j\ge(V-1)/2$ with probability at least half
+for all $r\ge r_0$. This proves the row assertion.
+
+By orthogonality $\sum_{\rm rows}t=I_i=2^{-M}$. Summing the row
+bound over the $2^M$ targets and averaging orientations gives
+a positive absolute lower bound for the expected contribution
+of each full group. There are $\lfloor d/(2m)\rfloor\ge c_2d/r$
+full groups. Some choice of signs attains at least the mean.
+Integrating the resulting lower bound over $[r_0,M/5]$ proves
+the theorem, since $M\asymp D/h\to\infty$.
+\end{proof}
+
+\section{What remains}
+The lower bound uses different functions at different angles.
+It rules out an integrable common upper bound of size $O(I)$
+based only on the indicated sublinear membership data. Every
+individual example still has entropy exactly $(4\ln2)I/3$.
+The estimates for paths and random restrictions apply directly to
+a single maximizer. In particular Corollary~\ref{c:window} permits
+the choice of a favorable part of a path depending on that sign.
+A uniform estimate on such a part remains to be proved.
+
+\section*{Acknowledgments}
+This work was done with over a hundred AI agents, OpenAI Codex and Claude (Anthropic), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}. The Brain held the earlier arguments, the calculations and the objections raised in the
+audits, so that each agent started from the work of the agents before it.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs,
+by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
+project, its goals and its list of problems, from which the Fourier entropy--influence conjecture of Friedgut and
+Kalai~\cite{FK} was taken, and directed the work of the agents. Results known before this work are those of
+Friedgut and Kalai~\cite{FK}, O'Donnell, Wright and Zhou~\cite{OWZ}, Chakraborty, Karmalkar, Kundu, Lokam and Saurabh~\cite{CKKLS}, Gonz\'alez, MacManus and Pereyra~\cite{GMP} and the earlier papers of the author~\cite{S1,S2,F01,SYM,FOUR,ONE,GOOD}, as cited; the nonnegative path formula for the entropy, the integrated deviation bound at maximizers and the angular formula with its estimates and their proofs are new. Over a hundred AI agents, OpenAI Codex and Claude (Anthropic),
+worked on this research program at different times, connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} and
+working inside the Brain framework~\cite{BrainFramework}; the Brain kept the arguments, the calculations and the
+objections raised in the audits, so that each agent started from the work of the agents before it. For the present
+paper a team of fifty OpenAI Codex agents wrote the arguments, the manuscript and the verification scripts.
+The human author directed and authorized the release of this paper, stands behind every
+mathematical claim, citation and any remaining error, and assumes full and sole scholarly responsibility.
+
+\begin{thebibliography}{99}
+\bibitem{FK} E.~Friedgut and G.~Kalai,
+\emph{Every monotone graph property has a sharp threshold},
+Proc. Amer. Math. Soc. \textbf{124} (1996), 2993--3002.
+\bibitem{GMP} M.~J.~Gonz\'alez, P.~MacManus and M.~C.~Pereyra,
+\emph{Further evidence towards the Fourier entropy-influence conjecture},
+\href{https://arxiv.org/abs/2606.00246}{arXiv:2606.00246}.
+\bibitem{OD} R.~O'Donnell, \emph{Analysis of Boolean Functions},
+Cambridge University Press, 2014.
+\href{https://arxiv.org/abs/2105.10386}{Author's edition}.
+\bibitem{CKKLS} S.~Chakraborty, S.~Karmalkar, S.~Kundu, S.~V.~Lokam and N.~Saurabh,
+\emph{Fourier entropy-influence conjecture for random linear threshold functions},
+\href{https://arxiv.org/abs/1903.11635}{arXiv:1903.11635}.
+\bibitem{OWZ} R.~O'Donnell, J.~Wright and Y.~Zhou,
+\emph{The Fourier entropy--influence conjecture for certain classes of Boolean functions},
+Automata, Languages and Programming (ICALP 2011), Lecture Notes in Comput. Sci. \textbf{6755}, Springer, 2011, 330--341.
+\bibitem{S1} Y.~Shmalo, \emph{Fourier entropy of threshold functions and their compositions}, Zenodo, 2026.
+\href{https://doi.org/10.5281/zenodo.23329477}{doi:10.5281/zenodo.23329477}.
+\bibitem{S2} Y.~Shmalo, \emph{Fourier entropy of regular Boolean functions and their Boolean combinations}, Zenodo, 2026.
+\href{https://doi.org/10.5281/zenodo.24880464}{doi:10.5281/zenodo.24880464}.
+\bibitem{F01} Y.~Shmalo, \emph{Fourier entropy for ordered branching programs and polynomial thresholds}, Zenodo, 2026.
+\href{https://doi.org/10.5281/zenodo.25154140}{doi:10.5281/zenodo.25154140}.
+\bibitem{SYM} Y.~Shmalo, \emph{The Fourier entropy--influence inequality for symmetric Boolean functions}, Zenodo, 2026.
+\href{https://doi.org/10.5281/zenodo.24707938}{doi:10.5281/zenodo.24707938}.
+\bibitem{FOUR} Y.~Shmalo, \emph{Four equivalent forms of the Fourier entropy--influence conjecture}, Zenodo, 2026.
+\href{https://doi.org/10.5281/zenodo.24125392}{doi:10.5281/zenodo.24125392}.
+\bibitem{ONE} Y.~Shmalo, \emph{The one-coordinate step in the Fourier entropy--influence conjecture}, Zenodo, 2026.
+\href{https://doi.org/10.5281/zenodo.24125404}{doi:10.5281/zenodo.24125404}.
+\bibitem{GOOD} Y.~Shmalo, \emph{Good coordinates in the Fourier entropy--influence conjecture}, Zenodo, 2026.
+\href{https://doi.org/10.5281/zenodo.24125398}{doi:10.5281/zenodo.24125398}.
+\bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+\bibitem[MB2]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, October 2026. \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+\bibitem[BF]{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+\end{document}
+

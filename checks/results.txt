@@ -1,0 +1,15 @@
+N=3, group=6, selector, H=-0.00000000, I=3.00000000
+N=5, group=60, selector, H=2.77258872, I=2.50000000
+N=9, group=504, selector, H=5.54517744, I=4.50000000
+N=9, group=504, low_weight_edit, H=1.16989223, I=8.43750000
+All finite symmetry, spectral and block checks passed.
+Interior coordinates tested = 126
+Largest absolute derivative errors (positive, classical, angular)
+1.16e-09 4.3e-10 1.32e-09
+n=1, C=-0.000000000, maximizing signs up to negation=1, ordered paths=1, max deviation / I=0.000000000
+n=2, C=1.386294361, maximizing signs up to negation=4, ordered paths=8, max deviation / I=1.039720771
+n=3, C=2.048866530, maximizing signs up to negation=8, ordered paths=48, max deviation / I=1.452648584
+n=4, C=2.358416335, maximizing signs up to negation=16, ordered paths=384, max deviation / I=1.637376211
+All finite interpolation checks passed.
+Four-sign trials = 900, largest merge loss / bound = 0.969570593
+All finite local comparisons passed.
