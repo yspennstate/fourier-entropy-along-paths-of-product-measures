@@ -8,4 +8,4 @@ We represent the Fourier entropy of a Boolean sign by a positive integral in whi
 
 Paper: [FEI_entropy_paths.pdf](FEI_entropy_paths.pdf)
 
-DOI: [10.5281/zenodo.25156213](https://doi.org/10.5281/zenodo.25156213)
+DOI: [10.5281/zenodo.25156212](https://doi.org/10.5281/zenodo.25156212)
